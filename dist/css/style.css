@@ -2839,11 +2839,11 @@ html, body {
 .hero-win-desc {
   margin: 0 0 8px;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.7;
   text-align: center;
   color: #fff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 .hero-win-desc-em {
   display: table;
@@ -2852,7 +2852,7 @@ html, body {
   border-radius: 999px;
   background: var(--primary);
   text-shadow: none;
-  font-weight: 900;
+  font-weight: 700;
 }
 @media (min-width: 900px) {
   .hero-split .hero-win-desc { text-align: left; font-size: 0.95rem; }
