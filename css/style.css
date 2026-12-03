@@ -2318,6 +2318,7 @@ html, body {
 .hero-win-headline .hw-line-1 { font-size: 1.35rem; }
 .hero-win-headline .hw-line-2 { font-size: 1.6rem; padding: 6px 14px 8px; }
 .hero-win-headline .hw-to { color: var(--primary); font-size: 2.6rem; margin-left: 6px; }
+.hero-win-headline .hw-from { position: relative; top: -4.1px; }
 .hero-win-headline .hw-arrow { margin: 0 4px 0 8px; vertical-align: middle; overflow: visible; position: relative; top: -6px; }
 .hero-win-sub { margin: 0 0 14px; }
 .hero-win-sub span {
@@ -2381,6 +2382,7 @@ html, body {
   .hero-win-headline .hw-line-2 { font-size: 1.7rem; }
   .hero-win-headline .hw-to { font-size: 2.7rem; }
   .hero-win-headline .hw-arrow { top: -7.5px; }
+  .hero-win-headline .hw-from { top: -5.6px; }
   .hero-badge { width: 120px; height: 120px; }
 }
 
