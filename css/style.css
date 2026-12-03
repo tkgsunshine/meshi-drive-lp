@@ -2318,7 +2318,7 @@ html, body {
 .hero-win-headline .hw-line-1 { font-size: 1.35rem; }
 .hero-win-headline .hw-line-2 { font-size: 1.6rem; padding: 6px 14px 8px; }
 .hero-win-headline .hw-to { color: var(--primary); font-size: 2.6rem; margin-left: 6px; }
-.hero-win-headline .hw-arrow { margin-left: 6px; }
+.hero-win-headline .hw-arrow { margin: 0 4px 0 8px; vertical-align: middle; overflow: visible; }
 .hero-win-sub { margin: 0 0 14px; }
 .hero-win-sub span {
   display: table;
