@@ -197,40 +197,45 @@ document.addEventListener('DOMContentLoaded', () => {
         email: 'email',
         phone: '電話番号'
       };
-      const formData = new FormData();
+      // 送信方法: ブラウザの通常のフォーム送信（ページ遷移）で行う。
+      // fetchでの送信は、SSGformがCORSを許可していないため失敗する（2026-12 に判明）。
+      // 送信後は SSGform の「送信後転送先URL」（このLPの /?sent=1）に戻り、下の ?sent=1 処理で完了表示とLead計測を行う。
+      const sendForm = document.createElement('form');
+      sendForm.method = 'POST';
+      sendForm.action = SSGFORM_ENDPOINT;
+      sendForm.enctype = 'multipart/form-data';
+      sendForm.style.display = 'none';
       Object.keys(labels).forEach(name => {
         const el = form.elements[name];
         if (!el) return;
         const value = (el.value !== undefined ? el.value : '').trim();
         const checked = el.length ? form.querySelector(`input[name="${name}"]:checked`) : null;
-        formData.append(labels[name], checked ? checked.value : value);
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = labels[name];
+        input.value = checked ? checked.value : value;
+        sendForm.appendChild(input);
       });
-
-      fetch(SSGFORM_ENDPOINT, {
-        method: 'POST',
-        body: formData,
-        // 送信成功時、SSGformは完了ページへリダイレクトする。追うと406になるため追わず、リダイレクトを成功とみなす
-        redirect: 'manual'
-      })
-        .then(res => {
-          if (!res.ok && res.type !== 'opaqueredirect') throw new Error('HTTP ' + res.status);
-          // Meta広告の計測（申し込み完了）
-          if (typeof fbq === 'function') fbq('track', 'Lead');
-          // 完了モーダル表示
-          if (modal) {
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-          }
-          form.reset();
-        })
-        .catch(() => {
-          alert('送信できませんでした。お手数ですが、時間をおいてもう一度お試しください。');
-        })
-        .finally(() => {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        });
+      document.body.appendChild(sendForm);
+      track('Form_Submit');
+      // Pixelの送信を待つため少しだけ遅らせる
+      setTimeout(() => sendForm.submit(), 300);
+      // 戻るボタンで戻ってきたときにボタンが「送信中」のままにならないようにする
+      window.addEventListener('pageshow', () => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      });
     });
+  }
+
+  // 送信完了後にSSGformから戻ってきたとき（?sent=1）: 完了表示とMeta広告のLead計測
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    if (typeof fbq === 'function') fbq('track', 'Lead');
+    if (modal) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
   }
 
   // 5. 離脱分析用の計測（Meta Pixel カスタムイベント。入力内容は送らず、段階の名前だけ送る）
@@ -260,8 +265,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { sel: '#hero', name: 'View_Hero' },
     { sel: '.solutions-grid', name: 'View_Solution' },
     { sel: '.tax-timing-section', name: 'View_WhyNow' },
-    { sel: '.brand-showcase-grid', name: 'View_ProvenBrand' },
-    { sel: '#contact-form', name: 'View_Form' }
+    { sel: '.brand-showcase-grid', name: 'View_ProvenBrand' }
+    // View_Form は削除: フォームがヒーロー内にあり、開いた直後に発火して実態と合わないため（フォーム到達は Form_Start で見る）
   ];
   if ('IntersectionObserver' in window) {
     const secObserver = new IntersectionObserver((entries, obs) => {
