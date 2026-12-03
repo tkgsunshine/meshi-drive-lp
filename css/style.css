@@ -2362,6 +2362,9 @@ html, body {
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
+@media (max-width: 349px) {
+  .hero-win-headline .hw-arrow { width: 34px; height: 20px; }
+}
 @media (max-width: 899px) {
   .hero-win-headline .hw-line-1 { font-size: 1.05rem; }
   .hero-win-headline .hw-line-2 { font-size: 1.25rem; }
