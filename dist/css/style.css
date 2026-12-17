@@ -2887,3 +2887,4 @@ html, body {
   .pain-item { font-size: 0.78rem; padding: 24px 14px; gap: 10px; }
   .pain-item span { white-space: nowrap; }
 }
+.case-to small.case-approx { font-size: 1.3rem; margin: 0 2px 0 0; }
