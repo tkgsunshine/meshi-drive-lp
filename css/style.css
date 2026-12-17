@@ -2376,7 +2376,7 @@ html, body {
 
 /* 解決策：マイルストーン型（大きな数字＋横ライン） */
 .solutions-grid.sol-steps {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0;
   max-width: 1000px;
 }
@@ -2888,3 +2888,4 @@ html, body {
   .pain-item span { white-space: nowrap; }
 }
 .case-to small.case-approx { font-size: 1.3rem; margin: 0 2px 0 0; }
+.section-headline .section-lead.lead-fit { font-size: min(1.05rem, 3.1vw); white-space: nowrap; }
