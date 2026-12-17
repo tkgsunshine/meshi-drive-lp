@@ -2820,6 +2820,9 @@ html, body {
   }
   .section-headline h2.hl-title.hl-solo i:nth-child(2) { margin: 0 auto 6px; }
   .section-headline h2.hl-title.hl-solo i.em { margin: 0 0 6px auto; }
+  /* 2フレーズ：中央に寄せて、左右に少しずらす（横方向に重なる） */
+  .section-headline h2.hl-title.hl-solo i:first-child { margin: 0 auto 6px; transform: translateX(-1.2em) skewX(-8deg); }
+  .section-headline h2.hl-title.hl-solo i.em { margin: 0 auto 6px; transform: translateX(1.2em) skewX(-8deg); }
 }
 @media (max-width: 380px) {
   .section-headline h2.hl-title.hl-solo i { padding: 4px 10px; font-size: 1rem; }
