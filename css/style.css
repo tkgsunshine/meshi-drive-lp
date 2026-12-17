@@ -2958,3 +2958,9 @@ html, body {
 @media (min-width: 1400px) {
   html { font-size: 19px; }
 }
+
+/* ロゴ：お皿のカバー(クロッシュ)アイコン＋「Meshi Drive」 */
+.brand-logo .logo-icon { filter: none; }
+.brand-logo .logo-text { font-style: normal; font-size: 22px; letter-spacing: -0.3px; }
+.brand-logo .logo-meshi { color: #1f1f23; }
+.footer-title .footer-logo .logo-meshi { color: #fff; }
