@@ -2949,3 +2949,12 @@ html, body {
 }
 @media (max-width: 899px) { .pain-item { gap: 12px; padding: 14px 14px; } .pain-text { font-size: 0.86rem; } .pain-icon { width: 48px; height: 48px; } }
 @media (max-width: 899px) { .pain-item .pain-check { display: none; } }
+
+/* PC表示：全体的に文字とコンテンツを大きく */
+@media (min-width: 900px) {
+  :root { --container-max: 1160px; }
+  html { font-size: 18px; }
+}
+@media (min-width: 1400px) {
+  html { font-size: 19px; }
+}
