@@ -2388,7 +2388,7 @@ html, body {
   line-height: 1;
   color: #FDBA74;
 }
-.sol-step-rail { position: relative; height: 18px; margin: 8px -14px 12px 0; }
+.sol-step-rail { position: relative; height: 18px; margin: 8px -15px 12px -1px; }
 .sol-step-rail::before {
   content: "";
   position: absolute;
