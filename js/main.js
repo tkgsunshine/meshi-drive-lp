@@ -72,16 +72,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 4. フォームバリデーション & 送信処理
-  const form = document.getElementById('inquiry-form');
+  const forms = Array.from(document.querySelectorAll('form.inquiry-form'));
+  const form = forms[0]; // 計測用（先頭のフォーム）
   const modal = document.getElementById('completion-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
 
+  forms.forEach(form => {
   // 無料相談 / 資料請求 の切り替え
-  const tabs = document.querySelectorAll('.inquiry-tab');
-  if (form && tabs.length) {
+  const box = form.closest('.form-box');
+  const tabs = box ? box.querySelectorAll('.inquiry-tab') : [];
+  if (tabs.length) {
     const typeInput = form.elements['inquiry_type'];
-    const titleEl = document.getElementById('form-title');
-    const btnEl = document.getElementById('form-submit-btn');
+    const titleEl = box.querySelector('.form-title');
+    const btnEl = form.querySelector('.submit-btn');
     const texts = {
       '無料相談': { title: '無料相談はこちらから', btn: '今すぐ無料で相談する' },
       '資料請求': { title: '資料請求はこちらから', btn: '資料を請求する' }
@@ -101,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (form) {
+  {
     const SSGFORM_ENDPOINT = 'https://ssgform.com/s/PM2GnhncvUNt';
 
     // 必須項目の定義
@@ -118,16 +121,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const radios = form.querySelectorAll(`input[name="${field.name}"]`);
         radios.forEach(radio => {
           radio.addEventListener('change', () => {
-            const errElem = document.getElementById(`err_${field.name}`);
+            const errElem = form.querySelector(`[data-err="${field.name}"]`);
             if (errElem) errElem.classList.remove('visible');
           });
         });
       } else {
-        const input = document.getElementById(field.id);
+        const input = form.elements[field.id];
         if (input) {
           input.addEventListener('input', () => {
             input.classList.remove('is-invalid');
-            const errElem = document.getElementById(`err_${field.id}`);
+            const errElem = form.querySelector(`[data-err="${field.id}"]`);
             if (errElem) errElem.classList.remove('visible');
           });
         }
@@ -143,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
       requiredFields.forEach(field => {
         if (field.type === 'radio') {
           const checked = form.querySelector(`input[name="${field.name}"]:checked`);
-          const errElem = document.getElementById(`err_${field.name}`);
+          const errElem = form.querySelector(`[data-err="${field.name}"]`);
           if (!checked) {
             isValid = false;
             if (errElem) {
@@ -157,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (errElem) errElem.classList.remove('visible');
           }
         } else {
-          const input = document.getElementById(field.id);
-          const errElem = document.getElementById(`err_${field.id}`);
+          const input = form.elements[field.id];
+          const errElem = form.querySelector(`[data-err="${field.id}"]`);
           if (!input) return;
 
           const val = input.value.trim();
@@ -253,6 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+  });
 
   // 送信完了後にSSGformから戻ってきたとき（?sent=1）: 完了表示とMeta広告のLead計測
   if (/[?&]sent=1(&|$)/.test(location.search)) {
@@ -320,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 5-5. フォームの入力進捗（どの項目で止まるか）
-  if (form) {
+  forms.forEach(form => {
     form.addEventListener('focusin', (e) => {
       const t = e.target;
       if (!t || !t.name) return;
@@ -328,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
       once('Form_Focus_' + t.name);
     });
     form.addEventListener('submit', () => track('Form_SubmitAttempt'));
-  }
+  });
 
   // モーダルクローズ
   if (modalCloseBtn && modal) {

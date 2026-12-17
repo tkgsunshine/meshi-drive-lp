@@ -2927,3 +2927,7 @@ html, body {
 .inquiry-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
 .inquiry-tab { appearance: none; font-family: inherit; font-size: 0.9rem; font-weight: 900; padding: 11px 6px; border-radius: 10px; border: 1px solid #e2d8cf; background: #fff; color: var(--dark); cursor: pointer; }
 .inquiry-tab.is-active { background: #FCE6DA; border-color: var(--primary); color: var(--primary); }
+
+/* ページ最後のフォーム（TOPと同じ内容） */
+.bottom-form-wrap { max-width: 560px; margin: 40px auto 0; }
+.bottom-form-wrap .hero-form { width: 100%; max-width: none; }
