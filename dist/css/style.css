@@ -2315,17 +2315,14 @@ html, body {
   padding: 4px 14px;
   margin: 0 auto 6px;
 }
-.hero-win-headline .hw-line-1 { font-size: 1.35rem; }
-.hero-win-headline .hw-line-2 { font-size: 1.6rem; padding: 6px 14px 8px; }
-.hero-win-headline .hw-to { color: var(--primary); font-size: 2.6rem; margin-left: 6px; }
-.hero-win-headline .hw-from { position: relative; top: -4.1px; }
-.hero-win-headline .hw-arrow { margin: 0 4px 0 8px; vertical-align: middle; overflow: visible; position: relative; top: -6px; }
-.hero-win-sub { margin: 0 0 14px; }
+.hero-win-headline .hw-line { font-size: 2rem; padding: 4px 14px 6px; }
+.hero-win-headline .hw-em { color: var(--primary); }
+.hero-win-sub { margin: 0 0 10px; }
 .hero-win-sub span {
   display: table;
   margin: 0 auto;
   background: rgba(255, 255, 255, 0.92);
-  color: #1a1a1a;
+  color: var(--primary);
   font-size: 0.95rem;
   font-weight: 800;
   padding: 4px 12px;
@@ -2363,13 +2360,8 @@ html, body {
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
-@media (max-width: 349px) {
-  .hero-win-headline .hw-arrow { width: 34px; height: 20px; }
-}
 @media (max-width: 899px) {
-  .hero-win-headline .hw-line-1 { font-size: 1.05rem; }
-  .hero-win-headline .hw-line-2 { font-size: 1.25rem; }
-  .hero-win-headline .hw-to { font-size: 2rem; }
+  .hero-win-headline .hw-line { font-size: 1.7rem; }
   .hero-win-sub span { font-size: 0.8rem; }
   .hero-badge { width: 92px; height: 92px; }
   .hb-big { font-size: 1.55rem; }
@@ -2378,11 +2370,7 @@ html, body {
   .hero-split .hero-win-headline .hw-line,
   .hero-split .hero-win-sub span { margin-left: 0; margin-right: 0; }
   .hero-split .hero-badges { justify-content: flex-start; }
-  .hero-win-headline .hw-line-1 { font-size: 1.7rem; }
-  .hero-win-headline .hw-line-2 { font-size: 1.7rem; }
-  .hero-win-headline .hw-to { font-size: 2.7rem; }
-  .hero-win-headline .hw-arrow { top: -7.5px; }
-  .hero-win-headline .hw-from { top: -5.6px; }
+  .hero-win-headline .hw-line { font-size: 2.6rem; }
   .hero-badge { width: 120px; height: 120px; }
 }
 
