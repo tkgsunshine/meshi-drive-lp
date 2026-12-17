@@ -2909,3 +2909,16 @@ html, body {
   .proven-header-badge .ph-title span { display: inline; margin: 0; padding: 0; background: none; transform: none; box-shadow: none; font-size: 1.45rem; }
   .proven-header-badge .ph-title .ph-l1 { color: #1a1a1a; }
 }
+
+/* ご利用までの流れ：矢印でつなぐカード */
+.flow-cards { display: flex; flex-direction: column; align-items: stretch; max-width: 520px; margin: 0 auto; }
+.flow-card { background: var(--primary-lighter); border: 2px solid var(--primary-border); border-radius: 16px; padding: 20px 18px; text-align: center; }
+.flow-badge { display: inline-block; background: var(--primary); color: #fff; font-weight: 900; font-size: 0.75rem; letter-spacing: 0.1em; padding: 3px 14px; border-radius: 999px; margin-bottom: 10px; }
+.flow-title { font-size: 1rem; font-weight: 900; color: var(--dark); margin-bottom: 6px; }
+.flow-desc { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); line-height: 1.7; }
+.flow-arrow { align-self: center; width: 0; height: 0; margin: 8px 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 14px solid var(--primary); }
+@media (min-width: 768px) {
+  .flow-cards { flex-direction: row; align-items: stretch; max-width: 1000px; }
+  .flow-card { flex: 1; }
+  .flow-arrow { align-self: center; margin: 0 8px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 14px solid var(--primary); border-right: 0; }
+}
