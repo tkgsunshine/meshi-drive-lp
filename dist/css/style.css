@@ -2903,3 +2903,9 @@ html, body {
 .faq-item summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 900; line-height: 24px; text-align: center; }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { margin: 0; padding: 0 4px 18px; font-size: 0.88rem; font-weight: 600; line-height: 1.8; color: var(--text-muted); }
+/* PC：ブランド紹介の見出しを1行（1つの帯）にする */
+@media (min-width: 768px) {
+  .proven-header-badge .ph-title { display: table; margin: 0 auto; background: #fff; padding: 4px 18px; transform: skewX(-8deg); box-shadow: 4px 4px 0 var(--primary-border); white-space: nowrap; }
+  .proven-header-badge .ph-title span { display: inline; margin: 0; padding: 0; background: none; transform: none; box-shadow: none; font-size: 1.45rem; }
+  .proven-header-badge .ph-title .ph-l1 { color: #1a1a1a; }
+}
