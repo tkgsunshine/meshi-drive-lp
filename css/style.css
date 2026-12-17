@@ -2870,3 +2870,17 @@ html, body {
   .hero-win-desc { font-size: min(3.3vw, 0.8rem); }
   .hero-win-desc-em { font-size: min(3.4vw, 0.8rem); white-space: nowrap; }
 }
+
+/* お悩み提示（1stビュー直下） */
+.pain-section { background: var(--bg-page); padding-top: 40px; padding-bottom: 40px; }
+.pain-title { text-align: center; font-size: 1.35rem; font-weight: 900; line-height: 1.5; margin: 0 0 24px; color: var(--text-main); text-wrap: balance; word-break: keep-all; }
+.pain-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.pain-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #E8DDD0; border-radius: 14px; padding: 18px 20px; font-weight: 700; font-size: 0.95rem; color: var(--text-main); }
+.pain-check { flex: none; color: var(--primary); }
+@media (min-width: 900px) {
+  .pain-section { padding-top: 56px; padding-bottom: 56px; }
+  .pain-title { font-size: 2rem; margin-bottom: 32px; }
+  .pain-list { grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: none; }
+  .pain-item { font-size: 0.78rem; padding: 26px 14px; gap: 8px; }
+  .pain-item span { white-space: nowrap; }
+}
