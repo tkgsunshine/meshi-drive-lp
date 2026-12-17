@@ -2982,3 +2982,13 @@ html, body {
   .pain-icon svg { width: 32px; height: 32px; }
 }
 @media (min-width: 900px) { .pain-text { font-size: 0.95rem; } }
+/* お悩み：アイコンを小さく・文字を大きく */
+.pain-icon { width: 42px; height: 42px; box-shadow: 0 0 0 4px rgba(232, 90, 24, 0.25); }
+.pain-icon svg { width: 22px; height: 22px; }
+.pain-text { font-size: 0.98rem; }
+@media (min-width: 900px) {
+  .pain-icon { width: 54px; height: 54px; box-shadow: 0 0 0 5px rgba(232, 90, 24, 0.25); }
+  .pain-icon svg { width: 26px; height: 26px; }
+  .pain-item span.pain-body, .pain-item .pain-text { white-space: normal; }
+  .pain-text { font-size: 1.12rem; line-height: 1.5; text-wrap: balance; }
+}
