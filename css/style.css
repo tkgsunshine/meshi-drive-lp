@@ -2964,3 +2964,21 @@ html, body {
 .brand-logo .logo-text { font-style: normal; font-size: 22px; letter-spacing: -0.3px; }
 .brand-logo .logo-meshi { color: #1f1f23; }
 .footer-title .footer-logo .logo-meshi { color: #fff; }
+
+/* お悩みセクション：案B（黒背景＋オレンジ丸アイコン） */
+.pain-section { background: #1f1f23; }
+.pain-section::after { border-top-color: #1f1f23; }
+.pain-eyebrow { background: transparent; color: #FF8A5C; border-color: #FF8A5C; }
+.pain-title { color: #fff; }
+.pain-title em { color: #FF8A5C; font-style: normal; }
+.pain-title::after { background: #FF8A5C; }
+.pain-item { background: #2a2a30; border: 1px solid #3a3a42; border-left: 1px solid #3a3a42; box-shadow: none; color: #fff; }
+.pain-icon { background: var(--primary); color: #fff; border: 0; border-radius: 50%; box-shadow: 0 0 0 5px rgba(232, 90, 24, 0.25); }
+.pain-no, .pain-item .pain-check { display: none !important; }
+.pain-text { font-weight: 800; color: #fff; }
+@media (min-width: 900px) {
+  .pain-item { padding: 28px 16px 26px; gap: 16px; }
+  .pain-icon { width: 68px; height: 68px; box-shadow: 0 0 0 6px rgba(232, 90, 24, 0.25); }
+  .pain-icon svg { width: 32px; height: 32px; }
+}
+@media (min-width: 900px) { .pain-text { font-size: 0.95rem; } }
