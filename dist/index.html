@@ -86,11 +86,17 @@
       <div id="contact-form" class="hero-form">
       <div class="form-box">
           <div class="form-header-title">
-            <h3>無料相談はこちらから</h3>
+            <h3 id="form-title">無料相談はこちらから</h3>
             <p>入力は約30秒。初期費用0円キャンペーン中です。</p>
           </div>
 
+          <div class="inquiry-tabs" role="group" aria-label="お問い合わせ種別">
+            <button type="button" class="inquiry-tab is-active" data-type="無料相談" aria-pressed="true">無料相談</button>
+            <button type="button" class="inquiry-tab" data-type="資料請求" aria-pressed="false">資料請求</button>
+          </div>
+
           <form id="inquiry-form" novalidate>
+            <input type="hidden" name="inquiry_type" value="無料相談">
             <!-- 1. 店舗名 * -->
             <div class="form-group">
               <label for="shop_name" class="form-label">
@@ -157,7 +163,7 @@
               ※ご入力いただいた情報は、お問い合わせ対応のみに使用いたします。
             </div>
 
-            <button type="submit" class="submit-btn shine-effect">
+            <button type="submit" class="submit-btn shine-effect" id="form-submit-btn">
               今すぐ無料で相談する
             </button>
           </form>

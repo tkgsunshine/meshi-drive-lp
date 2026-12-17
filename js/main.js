@@ -76,6 +76,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('completion-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
 
+  // 無料相談 / 資料請求 の切り替え
+  const tabs = document.querySelectorAll('.inquiry-tab');
+  if (form && tabs.length) {
+    const typeInput = form.elements['inquiry_type'];
+    const titleEl = document.getElementById('form-title');
+    const btnEl = document.getElementById('form-submit-btn');
+    const texts = {
+      '無料相談': { title: '無料相談はこちらから', btn: '今すぐ無料で相談する' },
+      '資料請求': { title: '資料請求はこちらから', btn: '資料を請求する' }
+    };
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const type = tab.dataset.type;
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        typeInput.value = type;
+        titleEl.textContent = texts[type].title;
+        btnEl.textContent = texts[type].btn;
+      });
+    });
+  }
+
   if (form) {
     const SSGFORM_ENDPOINT = 'https://ssgform.com/s/PM2GnhncvUNt';
 
@@ -195,7 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
         manager_name: '担当者名',
         concern: '現在のお悩み',
         email: 'email',
-        phone: '電話番号'
+        phone: '電話番号',
+        inquiry_type: 'お問い合わせ種別'
       };
       // 送信方法: ブラウザの通常のフォーム送信（ページ遷移）で行う。
       // fetchでの送信は、SSGformがCORSを許可していないため失敗する（2026-12 に判明）。

@@ -2922,3 +2922,8 @@ html, body {
   .flow-card { flex: 1; }
   .flow-arrow { align-self: center; margin: 0 8px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 14px solid var(--primary); border-right: 0; }
 }
+
+/* フォーム：無料相談／資料請求の切り替え */
+.inquiry-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
+.inquiry-tab { appearance: none; font-family: inherit; font-size: 0.9rem; font-weight: 900; padding: 11px 6px; border-radius: 10px; border: 1px solid #e2d8cf; background: #fff; color: var(--dark); cursor: pointer; }
+.inquiry-tab.is-active { background: #FCE6DA; border-color: var(--primary); color: var(--primary); }
