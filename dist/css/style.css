@@ -2994,3 +2994,10 @@ html, body {
 }
 .pain-title::after { display: none; }
 .pain-title { margin-bottom: 30px; }
+/* スマホ：ブランド紹介の見出しも1行（1つの帯）にする */
+@media (max-width: 767px) {
+  .proven-header-badge .ph-title { display: table; margin: 0 auto; background: #fff; padding: 5px 14px; transform: skewX(-8deg); box-shadow: 4px 4px 0 var(--primary-border); white-space: nowrap; }
+  .proven-header-badge .ph-title span { display: inline; margin: 0; padding: 0; background: none; transform: none; box-shadow: none; font-size: min(1.45rem, 4.1vw); }
+  .proven-header-badge .ph-title .ph-l1 { color: #1a1a1a; }
+  .proven-header-badge .ph-title .ph-l2 { color: var(--primary); padding: 0; }
+}
