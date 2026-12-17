@@ -2887,3 +2887,6 @@ html, body {
   .pain-item { font-size: 0.78rem; padding: 24px 14px; gap: 10px; }
   .pain-item span { white-space: nowrap; }
 }
+
+.cases-title { text-align: center; font-size: 1.5rem; font-weight: 900; line-height: 1.4; margin: 0; color: var(--text-main); word-break: keep-all; }
+@media (min-width: 900px) { .cases-title { font-size: 2.2rem; } }
