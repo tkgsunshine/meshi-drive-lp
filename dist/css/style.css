@@ -2992,3 +2992,5 @@ html, body {
   .pain-item span.pain-body, .pain-item .pain-text { white-space: normal; }
   .pain-text { font-size: 1.12rem; line-height: 1.5; text-wrap: balance; }
 }
+.pain-title::after { display: none; }
+.pain-title { margin-bottom: 30px; }
