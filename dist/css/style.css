@@ -2872,15 +2872,18 @@ html, body {
 }
 
 /* お悩み提示（1stビュー直下） */
-.pain-section { background: var(--bg-page); padding-top: 40px; padding-bottom: 40px; }
-.pain-title { text-align: center; font-size: 1.35rem; font-weight: 900; line-height: 1.5; margin: 0 0 24px; color: var(--text-main); text-wrap: balance; word-break: keep-all; }
+.pain-section { background: linear-gradient(180deg, #FFF4ED 0%, var(--bg-page) 100%); padding-top: 44px; padding-bottom: 48px; position: relative; }
+.pain-eyebrow { display: table; margin: 0 auto 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: var(--primary); background: #fff; border: 1px solid var(--primary-border); border-radius: 999px; padding: 3px 14px; }
+.pain-title { text-align: center; font-size: 1.3rem; font-weight: 900; line-height: 1.5; margin: 0 0 26px; color: var(--text-main); text-wrap: balance; word-break: keep-all; }
+.pain-title::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--primary); margin: 14px auto 0; }
 .pain-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; grid-template-columns: 1fr; gap: 12px; }
-.pain-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #E8DDD0; border-radius: 14px; padding: 18px 20px; font-weight: 700; font-size: 0.95rem; color: var(--text-main); }
-.pain-check { flex: none; color: var(--primary); }
+.pain-item { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #F1DFD0; border-left: 5px solid var(--primary); border-radius: 14px; padding: 16px 18px; font-weight: 800; font-size: 0.95rem; color: var(--text-main); box-shadow: 0 6px 18px rgba(232, 90, 24, 0.08); }
+.pain-check { flex: none; box-sizing: content-box; padding: 6px; border-radius: 50%; background: var(--primary); color: #fff; }
+.pain-section::after { content: ""; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 14px solid var(--bg-page); }
 @media (min-width: 900px) {
-  .pain-section { padding-top: 56px; padding-bottom: 56px; }
-  .pain-title { font-size: 2rem; margin-bottom: 32px; }
-  .pain-list { grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: none; }
-  .pain-item { font-size: 0.78rem; padding: 26px 14px; gap: 8px; }
+  .pain-section { padding-top: 60px; padding-bottom: 64px; }
+  .pain-title { font-size: 2rem; margin-bottom: 34px; }
+  .pain-list { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pain-item { font-size: 0.78rem; padding: 24px 14px; gap: 10px; }
   .pain-item span { white-space: nowrap; }
 }
