@@ -3001,3 +3001,7 @@ html, body {
   .proven-header-badge .ph-title .ph-l1 { color: #1a1a1a; }
   .proven-header-badge .ph-title .ph-l2 { color: var(--primary); padding: 0; }
 }
+
+/* 見出しを1つの帯にする（自店舗ブランド） */
+.section-headline h2.hl-title span.hl-one.hl-xlong { font-size: min(3.7vw, 1.7rem); padding: 5px 7px; white-space: nowrap; }
+@media (min-width: 769px) { .section-headline h2.hl-title span.hl-one.hl-xlong { font-size: 1.7rem; padding: 6px 20px; } }
