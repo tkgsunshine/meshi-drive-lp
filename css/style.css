@@ -3005,3 +3005,12 @@ html, body {
 /* 見出しを1つの帯にする（自店舗ブランド） */
 .section-headline h2.hl-title span.hl-one.hl-xlong { font-size: min(3.7vw, 1.7rem); padding: 5px 7px; white-space: nowrap; }
 @media (min-width: 769px) { .section-headline h2.hl-title span.hl-one.hl-xlong { font-size: 1.7rem; padding: 6px 20px; } }
+/* ブランド紹介の見出しサイズを他のセクション見出し(hl-one)と同一に */
+@media (max-width: 767px) {
+  .proven-header-badge .ph-title span { font-size: min(4.5vw, 1.7rem); }
+  .proven-header-badge .ph-title { padding: 5px 8px; }
+}
+@media (min-width: 768px) {
+  .proven-header-badge .ph-title span { font-size: 1.7rem; }
+  .proven-header-badge .ph-title { padding: 6px 20px; }
+}
