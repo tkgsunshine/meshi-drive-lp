@@ -2882,3 +2882,22 @@ html, body {
   .hero-win-desc { font-size: min(3.3vw, 0.8rem); }
   .hero-win-desc-em { font-size: min(3.4vw, 0.8rem); white-space: nowrap; }
 }
+
+/* FVバッジ：固定費0円プランあり（初期費用バッジ内） */
+.hero-badge-accent { padding-bottom: 2px; }
+.hero-badge-accent .hb-big { font-size: 1.4rem; line-height: 1; }
+.hero-badge-accent .hb-tag { font-size: 0.52rem; }
+.hb-extra {
+  margin-top: 1px;
+  padding: 0;
+  color: var(--primary);
+  font-size: 0.44rem;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 900px) {
+  .hero-badge-accent .hb-big { font-size: 1.8rem; }
+  .hero-badge-accent .hb-tag { font-size: 0.6rem; }
+  .hb-extra { font-size: 0.58rem; }
+}
