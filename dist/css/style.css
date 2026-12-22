@@ -3059,3 +3059,9 @@ html, body {
   box-shadow: none;
 }
 .submit-btn.submit-btn-sub:hover { background: #FFF4ED; transform: translateY(-2px); }
+
+/* フォーム見出し「無料相談・資料請求はこちらから」は1行に収める */
+.form-box .form-title {
+  white-space: nowrap;
+  font-size: clamp(1rem, 5.3vw, 28px);
+}
