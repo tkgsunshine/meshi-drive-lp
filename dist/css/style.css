@@ -3047,3 +3047,15 @@ html, body {
 
 /* FVバッジ：「ゴーストレストラン/ブランド」2行 */
 .hb-small-2 { font-size: 0.5rem; letter-spacing: -0.02em; line-height: 1.15; text-align: center; white-space: nowrap; }
+
+/* 送信ボタンを2つ並べる（無料相談／資料請求） */
+.submit-btn + .submit-btn { margin-top: 10px; }
+.submit-btn.submit-btn-sub {
+  padding: 14px;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  box-shadow: none;
+}
+.submit-btn.submit-btn-sub:hover { background: #FFF4ED; transform: translateY(-2px); }
