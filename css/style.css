@@ -3035,3 +3035,12 @@ html, body {
   .hero-badge-accent .hb-big { font-size: 1.8rem; }
   .hb-extra { font-size: 0.7rem; }
 }
+
+/* ＋αカードのタグは1行に収める */
+.ghost-card-plus .ghost-tag {
+  white-space: nowrap;
+  font-size: clamp(0.6rem, 3.6vw, 0.85rem);
+  padding-left: 10px;
+  padding-right: 10px;
+  max-width: 100%;
+}
