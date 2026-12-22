@@ -3015,26 +3015,12 @@ html, body {
   .proven-header-badge .ph-title { padding: 6px 20px; }
 }
 
-/* FVバッジ：固定費0円プランあり（初期費用バッジ内） */
-.hero-badge-accent .hb-big { font-size: 1.4rem; line-height: 1; }
-.hero-badge-accent .hb-tag { font-size: 0.6rem; }
-.hb-extra {
-  margin-top: 2px;
-  color: var(--primary);
-  font-size: 0.64rem;
-  font-weight: 800;
-  line-height: 1.15;
-  text-align: center;
-  white-space: nowrap;
-}
+/* FVバッジ：丸を少し大きく（スマホ） */
 @media (max-width: 899px) {
   .hero-badge { width: 102px; height: 102px; }
   .hero-badges { gap: 6px; }
 }
-@media (min-width: 900px) {
-  .hero-badge-accent .hb-big { font-size: 1.8rem; }
-  .hb-extra { font-size: 0.7rem; }
-}
+
 
 /* ＋αカードのタグは1行に収める */
 .ghost-card-plus .ghost-tag {
