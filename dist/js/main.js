@@ -78,31 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalCloseBtn = document.getElementById('modal-close-btn');
 
   forms.forEach(form => {
-  // 無料相談 / 資料請求 の切り替え
-  const box = form.closest('.form-box');
-  const tabs = box ? box.querySelectorAll('.inquiry-tab') : [];
-  if (tabs.length) {
-    const typeInput = form.elements['inquiry_type'];
-    const titleEl = box.querySelector('.form-title');
-    const btnEl = form.querySelector('.submit-btn');
-    const texts = {
-      '無料相談': { title: '無料相談はこちらから', btn: '今すぐ無料で相談する' },
-      '資料請求': { title: '資料請求はこちらから', btn: '資料を請求する' }
-    };
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const type = tab.dataset.type;
-        tabs.forEach(t => {
-          const on = t === tab;
-          t.classList.toggle('is-active', on);
-          t.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        typeInput.value = type;
-        titleEl.textContent = texts[type].title;
-        btnEl.textContent = texts[type].btn;
-      });
+  // 無料相談 / 資料請求: 下のボタンで分ける（押したボタンの data-type を送信する）
+  form.querySelectorAll('.submit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      form.elements['inquiry_type'].value = btn.dataset.type || '無料相談';
+      form.dataset.submitter = btn.dataset.type || '無料相談';
     });
-  }
+  });
 
   {
     const SSGFORM_ENDPOINT = 'https://ssgform.com/s/PM2GnhncvUNt';
@@ -212,10 +194,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // 送信中ステート表示
-      const submitBtn = form.querySelector('.submit-btn');
-      const originalBtnText = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = '送信中...';
+      const allBtns = Array.from(form.querySelectorAll('.submit-btn'));
+      const pressed = allBtns.find(b => b.dataset.type === form.elements['inquiry_type'].value) || allBtns[0];
+      const originalTexts = allBtns.map(b => b.textContent);
+      allBtns.forEach(b => { b.disabled = true; });
+      pressed.textContent = '送信中...';
 
       // SSGformへ送信（通知メール・自動返信はSSGform側の設定）
       const labels = {
@@ -251,8 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => sendForm.submit(), 300);
       // 戻るボタンで戻ってきたときにボタンが「送信中」のままにならないようにする
       window.addEventListener('pageshow', () => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
+        allBtns.forEach((b, i) => { b.disabled = false; b.textContent = originalTexts[i]; });
       });
     });
   }
