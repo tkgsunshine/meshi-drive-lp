@@ -87,7 +87,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   {
+    // 送信先: 無料相談は従来のフォーム、資料請求は専用フォーム（受付メールに資料URLを載せるため分けている）
     const SSGFORM_ENDPOINT = 'https://ssgform.com/s/PM2GnhncvUNt';
+    const SSGFORM_ENDPOINT_MATERIALS = 'https://ssgform.com/s/hCyI7kP6UuML';
 
     // 必須項目の定義
     const requiredFields = [
@@ -214,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // 送信後は SSGform の「送信後転送先URL」（このLPの /?sent=1）に戻り、下の ?sent=1 処理で完了表示とLead計測を行う。
       const sendForm = document.createElement('form');
       sendForm.method = 'POST';
-      sendForm.action = SSGFORM_ENDPOINT;
+      sendForm.action = form.elements['inquiry_type'].value === '資料請求' ? SSGFORM_ENDPOINT_MATERIALS : SSGFORM_ENDPOINT;
       sendForm.enctype = 'multipart/form-data';
       sendForm.style.display = 'none';
       Object.keys(labels).forEach(name => {
