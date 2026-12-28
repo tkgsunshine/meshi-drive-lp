@@ -3051,3 +3051,23 @@ html, body {
   white-space: nowrap;
   font-size: clamp(1rem, 5.3vw, 28px);
 }
+
+/* PC：ページ最後のフォームを横長にする */
+@media (min-width: 900px) {
+  .bottom-form-wrap { max-width: 880px; }
+  .bottom-form-wrap .hero-form .form-box { max-width: 880px; padding: 32px 40px; }
+  .bottom-form-wrap .inquiry-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  .bottom-form-wrap .inquiry-form > .form-group:nth-of-type(5),
+  .bottom-form-wrap .inquiry-form > div[style] { grid-column: 1 / -1; }
+  .bottom-form-wrap .radio-button-group.radio-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+  .bottom-form-wrap .inquiry-form .submit-btn + .submit-btn { margin-top: 0; }
+  .bottom-form-wrap .inquiry-form .submit-btn { align-self: stretch; }
+}
