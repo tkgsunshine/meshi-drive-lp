@@ -2097,6 +2097,8 @@ html, body {
 .hero-split {
   position: relative;
   overflow: hidden;
+  /* clip は画面外へスクロールされない(アプリ内ブラウザが画像を探して scrollIntoView しても崩れない) */
+  overflow: clip;
   background: #18181B;
   padding-top: 40px;
   padding-bottom: 48px;
@@ -2106,6 +2108,8 @@ html, body {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
+  overflow: clip;
 }
 
 /* 背景: 5枚の写真を大きく横に流し続ける（ループ） */
